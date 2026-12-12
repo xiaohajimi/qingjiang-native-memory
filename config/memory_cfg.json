@@ -1,0 +1,49 @@
+{
+  "_说明": "青鳉原生记忆本运行时配置（热加载，改完重启训练/推理即生效）",
+  "version": 2,
+  "updated": "2026-12-12",
+
+  "L0_vram": {
+    "weights_gb": 1.06,
+    "near_tokens": 32768,
+    "relevant_tokens": 49152,
+    "cache_ctx_gb": 1.0,
+    "_注释": "显存只放：权重 + 32K邻近 + 48K相关 + 1GB缓存上下文；这些不进总上下文"
+  },
+
+  "L1_ram": {
+    "budget_mb": 128,
+    "max_mb": 16384,
+    "block_tokens": 512,
+    "_注释": "热块文本 + 索引向量的 LRU 缓存"
+  },
+
+  "L2_disk": {
+    "mem_file": "data/memory.qjmem",
+    "max_size_gb": 1.0,
+    "_注释": "全量块文本，mmap 按需读；1GB 文本约 3 亿 token"
+  },
+
+  "retrieval": {
+    "topk_blocks": 6,
+    "recall_blocks": 3,
+    "max_rounds": 3,
+    "min_score": 0.30,
+    "budget_kb": 48,
+    "_注释": "每块 512 token；单次最多 3 轮、48KB"
+  },
+
+  "training_sim": {
+    "near_tokens": 1024,
+    "relevant_tokens": 512,
+    "mem_slots": 32,
+    "mem_write_every": 256,
+    "_注释": "训练时按显存缩小的模拟值：近块 1024 + 相关 512 + 32 个记忆槽"
+  },
+
+  "hot_reload": {
+    "enabled": true,
+    "watch_seconds": 10,
+    "_注释": "每 10 秒检查本文件是否改动，改了立刻生效（活性配置）"
+  }
+}
