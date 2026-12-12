@@ -1,6 +1,6 @@
-# 青鳉原生记忆本（QingJiang Native Memory Book）
+﻿# 青鳉原生记忆本（QingJiang Native Memory Book）
 
-给本地大模型（LM Studio / Ollama / llama.cpp）加一个**可分层的长记忆**：模型主上下文不变，记忆放在显存/内存/磁盘三层，按需取用。
+给本地大模型（LM Studio / Ollama / llama.cpp，**文本/视觉等任一多模态模型通用**）加一个**可分层的长记忆**：模型主上下文不变，记忆放在显存/内存/磁盘三层，按需取用。
 
 **实测**：同一套 5 题，带记忆 4/5，不带 0/5（gemma-4-E4B Q6K，官方 llama-server）。
 **1 亿 token 记忆**：检索命中 4/5，查询延迟 1.25 秒。
@@ -96,3 +96,4 @@ memory_cfg.json    热加载配置
 ## 许可
 
 Apache-2.0
+
